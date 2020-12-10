@@ -10,7 +10,7 @@ Tailor is based on OpenShift templates, which define the Kubernetes resources to
 
 # Migrating templates
 
-There are basically two options how to approach this: you can either convert your existing OpenShift templates to chart templates, or you can start with a blank chart and fill in the gaps.
+There are basically two options how to approach this: you can either convert your existing OpenShift templates to chart templates, or you can start with a blank chart and adjust it as necessary.
 
 ## Converting OpenShift templates
 
