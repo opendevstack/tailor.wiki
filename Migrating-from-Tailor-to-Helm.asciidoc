@@ -31,3 +31,42 @@ Example usage:
 ----
 helm create chart
 ----
+
+# Various pieces
+
+# Linting Helm templates
+
+Use `helm lint` to check for errors.
+
+## Verifying migration
+
+To check whether the new Helm templates match the old OpenShift templates, it is recommended to make use of the https://github.com/databus23/helm-diff[helm-diff plugin]. This will show all differences that exist between live configuration and the Helm template. Adjust until there is no difference.
+
+## Adopting existing resources
+
+Helm does not simply take ownership on already existing resources. You need to adopt them first. See https://github.com/helm/helm/pull/7649 for details.
+
+Example:
+[source,bash]
+----
+KIND=deployment
+NAME=my-app-staging
+RELEASE=staging
+NAMESPACE=default
+kubectl annotate $KIND $NAME meta.helm.sh/release-name=$RELEASE
+kubectl annotate $KIND $NAME meta.helm.sh/release-namespace=$NAMESPACE
+kubectl label $KIND $NAME app.kubernetes.io/managed-by=Helm
+----
+
+## Tailor features for which there is no equivalent in Helm
+
+* Exporting of resources via `tailor export`. Helm does not offer this. You may want to take a look at https://github.com/kubepack/chartify[chartify].
+
+## Helm features for which there is no equivalent in Tailor
+
+* Packaging (https://helm.sh/docs/helm/helm_package/)
+* Chart tests (https://helm.sh/docs/topics/chart_tests/)
+
+## Notable behaviour differences between Tailor and Helm
+
+* In Helm, manual changes in the cluster are not reported by `helm-diff`, nor does `helm upgrade` reset to the value in the chart. Even if the field ownership is changed back to "helm", the manual change is not reset. Only when the value in the chart changes, then the live configuration gets updated. Tailor will immediately report drift.
