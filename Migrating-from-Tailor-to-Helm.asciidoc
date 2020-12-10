@@ -65,6 +65,8 @@ kubectl label $KIND $NAME app.kubernetes.io/managed-by=Helm
 
 ## Helm features for which there is no equivalent in Tailor
 
+These are just some examples worth noting. The list is by no means complete.
+
 * Packaging (https://helm.sh/docs/helm/helm_package/)
 * Chart tests (https://helm.sh/docs/topics/chart_tests/)
 * Umbrella charts
