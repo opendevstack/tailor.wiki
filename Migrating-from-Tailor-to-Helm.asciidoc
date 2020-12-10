@@ -61,12 +61,15 @@ kubectl label $KIND $NAME app.kubernetes.io/managed-by=Helm
 ## Tailor features for which there is no equivalent in Helm
 
 * Exporting of resources via `tailor export`. Helm does not offer this. You may want to take a look at https://github.com/kubepack/chartify[chartify].
+* Preserving live configuration. This is due to the different patching algorithm, see further below.
 
 ## Helm features for which there is no equivalent in Tailor
 
 * Packaging (https://helm.sh/docs/helm/helm_package/)
 * Chart tests (https://helm.sh/docs/topics/chart_tests/)
+* Umbrella charts
 
 ## Notable behaviour differences between Tailor and Helm
 
 * In Helm, manual changes in the cluster are not reported by `helm-diff`, nor does `helm upgrade` reset to the value in the chart. Even if the field ownership is changed back to "helm", the manual change is not reset. Only when the value in the chart changes, then the live configuration gets updated. Tailor will immediately report drift.
+* Tailor supports encrypting secrets out-of-the-box, for Helm you can use the https://github.com/jkroepke/helm-secrets[helm-secrets plugin]
