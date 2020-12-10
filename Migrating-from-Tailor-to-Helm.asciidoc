@@ -1,6 +1,6 @@
 # Scope and Goal of this document
 
-Tailor has been developed for OpenShift 3.11. At the time of its creation, Helm required the use of a privileged Tiller service and did not work well with OpenShift-specific resources. With Helm 3 and OpenShift 4, this situation as changed.
+Tailor has been developed for OpenShift 3.11. Back in the days, Helm required the use of a privileged Tiller service and did not work well with OpenShift-specific resources. With Helm 3 and OpenShift 4, this situation as changed.
 
 While Tailor also works in an OpenShift 4 cluster, OpenShift has integrating Helm into its product, and Helm has a huge and growing community. Therefore, it is recommended to use Helm instead of Tailor in an OpenShift 4 cluster.
 
