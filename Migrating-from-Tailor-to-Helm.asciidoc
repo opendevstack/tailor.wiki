@@ -46,17 +46,30 @@ To check whether the new Helm templates match the old OpenShift templates, it is
 
 Helm does not simply take ownership on already existing resources. You need to adopt them first. See https://github.com/helm/helm/pull/7649 for details.
 
-Example:
+To achieve this, you could use the following script:
 [source,bash]
 ----
-KIND=deployment
-NAME=my-app-staging
-RELEASE=staging
-NAMESPACE=default
-kubectl annotate $KIND $NAME meta.helm.sh/release-name=$RELEASE
-kubectl annotate $KIND $NAME meta.helm.sh/release-namespace=$NAMESPACE
-kubectl label $KIND $NAME app.kubernetes.io/managed-by=Helm
+#!/usr/bin/env bash
+set -eu
+set -o pipefail
+
+NAMESPACE=$1 # e.g. app=foo-dev
+LABEL=$2     # e.g. app=foo-bar
+RELEASE=$3   # e.g. bar
+
+
+KINDS='ImageStream,BuildConfig,Service,DeploymentConfig,Deployment,Route,ConfigMap,Secret,PersistentVolumeClaim,ServiceAccount,RoleBinding'
+RESOURCES=$(oc -n $NAMESPACE get $KINDS -l $LABEL -o template='{{range .items}}{{.kind}}/{{.metadata.name}} {{end}}')
+
+for RESOURCE in $RESOURCES; do
+    echo "Adopting $RESOURCE ..."
+    oc -n $NAMESPACE annotate $RESOURCE meta.helm.sh/release-name=$RELEASE
+    oc -n $NAMESPACE annotate $RESOURCE meta.helm.sh/release-namespace=$NAMESPACE
+    oc -n $NAMESPACE label $RESOURCE app.kubernetes.io/managed-by=Helm
+done
 ----
+
+Example usage: `./adopt.sh foo-dev app=foo-bar bar`
 
 ## Notable behaviour differences between Tailor and Helm
 
