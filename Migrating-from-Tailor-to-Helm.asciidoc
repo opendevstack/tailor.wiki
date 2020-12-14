@@ -44,9 +44,7 @@ To check whether the new Helm templates match the old OpenShift templates, it is
 
 ## Adopting existing resources
 
-Helm does not simply take ownership on already existing resources. You need to adopt them first. See https://github.com/helm/helm/pull/7649 for details.
-
-To achieve this, you could use the following script:
+Helm does not simply take ownership on already existing resources. You need to adopt them first. To achieve this, you could use the following script (based on comments in https://github.com/helm/helm/pull/7649):
 [source,bash]
 ----
 #!/usr/bin/env bash
