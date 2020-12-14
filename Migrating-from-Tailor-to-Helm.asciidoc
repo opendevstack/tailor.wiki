@@ -45,7 +45,7 @@ Helm does not simply take ownership on already existing resources. You need to a
 set -eu
 set -o pipefail
 
-NAMESPACE=$1 # e.g. app=foo-dev
+NAMESPACE=$1 # e.g. foo-dev
 LABEL=$2     # e.g. app=foo-bar
 RELEASE=$3   # e.g. bar
 
