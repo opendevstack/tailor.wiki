@@ -32,7 +32,7 @@ Example usage:
 helm create chart
 ----
 
-# Verifying templates
+# Verifying the new chart
 
 It is recommended to use `helm lint` to check for errors before continuing. Next, you'd want to check whether the new Helm templates match the old OpenShift templates, it is recommended to make use of the https://github.com/databus23/helm-diff[helm-diff plugin]. This will show all differences that exist between live configuration and the Helm template. Adjust until there is no difference.
 
