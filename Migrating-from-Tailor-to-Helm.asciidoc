@@ -106,3 +106,16 @@ The file can then be encrypted and used via the plugin, for example:
 ----
 helm secrets enc secrets.yaml
 ----
+
+In your chart templates, you can make use of secrets like this:
+[source,yaml]
+----
+data:
+  my_secret_key: {{ .Values.mysecret | b64enc | quote }}
+----
+
+And files can be decrypted either by the wrapper command `secrets` or via the `secrets://` protocol, e.g.:
+[source,bash]
+----
+helm upgrade name . -f secrets://secrets.yaml
+----
