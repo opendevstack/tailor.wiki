@@ -34,7 +34,9 @@ helm create chart
 
 # Verifying the new chart
 
-It is recommended to use `helm lint` to check for errors before continuing. Next, you'd want to check whether the new Helm templates match the old OpenShift templates, it is recommended to make use of the https://github.com/databus23/helm-diff[helm-diff plugin]. This will show all differences that exist between live configuration and the Helm template. Adjust until there is no difference.
+It is recommended to use `helm lint` to check for errors before continuing.
+
+Next, you'd want to check whether the new Helm templates match the old OpenShift templates. For this task, it is recommended to make use of the https://github.com/databus23/helm-diff[helm-diff plugin]. This will show all differences that exist between live configuration and the Helm template (note that you might need to adopt the resources first, see the next section). Adjust the new chart until there is no difference to the live configuration. Then your new chart is equivalent to the old templates, and you can remove the old templates from your repository.
 
 # Adopting existing resources
 
