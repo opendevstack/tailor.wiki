@@ -12,7 +12,7 @@ Tailor is based on OpenShift templates, which define the Kubernetes resources to
 
 There are basically two options how to approach this: you can either convert your existing OpenShift templates to chart templates, or you can start with a blank chart and adjust it as necessary.
 
-## Converting OpenShift templates
+## Option 1: Converting OpenShift templates
 
 If you want to convert your existing templates, you may use https://github.com/redhat-cop/template2helm[template2helm]. This method should require less effort, but you are left with a template that might have some errors and does not follow best practices from the Helm community.
 
@@ -22,7 +22,7 @@ Example usage:
 template2helm convert -t openshift/template.yml -c . # Will create a "chart" folder in .
 ----
 
-## Starting with a blank chart
+## Option 2: Starting with a blank chart
 
 The other option is to start from a blank chart and adjust this as necessary to match the live configuration. This will almost certainly be more effort than converting the templates, but you will learn more about Helm templating and can start out with some best practices.
 
@@ -32,15 +32,9 @@ Example usage:
 helm create chart
 ----
 
-# Various pieces
+## Verifying templates
 
-# Linting Helm templates
-
-Use `helm lint` to check for errors.
-
-## Verifying migration
-
-To check whether the new Helm templates match the old OpenShift templates, it is recommended to make use of the https://github.com/databus23/helm-diff[helm-diff plugin]. This will show all differences that exist between live configuration and the Helm template. Adjust until there is no difference.
+It is recommended to use `helm lint` to check for errors before continuing. Next, you'd want to check whether the new Helm templates match the old OpenShift templates, it is recommended to make use of the https://github.com/databus23/helm-diff[helm-diff plugin]. This will show all differences that exist between live configuration and the Helm template. Adjust until there is no difference.
 
 ## Adopting existing resources
 
