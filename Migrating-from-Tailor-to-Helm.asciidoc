@@ -32,11 +32,11 @@ Example usage:
 helm create chart
 ----
 
-## Verifying templates
+# Verifying templates
 
 It is recommended to use `helm lint` to check for errors before continuing. Next, you'd want to check whether the new Helm templates match the old OpenShift templates, it is recommended to make use of the https://github.com/databus23/helm-diff[helm-diff plugin]. This will show all differences that exist between live configuration and the Helm template. Adjust until there is no difference.
 
-## Adopting existing resources
+# Adopting existing resources
 
 Helm does not simply take ownership on already existing resources. You need to adopt them first. To achieve this, you could use the following script (based on comments in https://github.com/helm/helm/pull/7649):
 [source,bash]
@@ -63,18 +63,18 @@ done
 
 Example usage: `./adopt.sh foo-dev app=foo-bar bar`
 
-## Notable behaviour differences between Tailor and Helm
+# Notable behaviour differences between Tailor and Helm
 
 * Tailor supports diffing out-of-the-box, for Helm you can use the https://github.com/databus23/helm-diff[helm-diff plugin]
 * Tailor supports encrypting secrets out-of-the-box, for Helm you can use the https://github.com/jkroepke/helm-secrets[helm-secrets plugin]
 * In Helm, manual changes in the cluster are not reported by `helm-diff`, nor does `helm upgrade` reset to the value in the chart. Even if the field ownership is changed back to "helm", the manual change is not reset. Only when the value in the chart changes, then the live configuration gets updated. Tailor will immediately report drift.
 
-## Tailor features for which there is no equivalent in Helm
+# Tailor features for which there is no equivalent in Helm
 
 * Exporting of resources via `tailor export`. Helm does not offer this. You may want to take a look at https://github.com/kubepack/chartify[chartify].
 * Preserving live configuration. This is due to the different patching algorithm, see the section about behaviour differences above.
 
-## Helm features for which there is no equivalent in Tailor
+# Helm features for which there is no equivalent in Tailor
 
 These are just some examples worth noting. The list is by no means complete.
 
