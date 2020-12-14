@@ -83,3 +83,26 @@ These are just some examples worth noting. The list is by no means complete.
 * Packaging (https://helm.sh/docs/helm/helm_package/)
 * Chart tests (https://helm.sh/docs/topics/chart_tests/)
 * Umbrella charts
+
+# Migrating secrets
+
+Ensure you have `gpg` installed (on macOS you can get it from https://gpgtools.org).
+
+You should already have a key from your Tailor setup. You'll need to get the fingerprint of this key. Then create the following `.sops.yaml` file in your `chart` directory:
+[source,yaml]
+----
+creation_rules:
+  - pgp: "<fingerprint here>"
+----
+
+Now you are ready to create a file named `secrets.yaml` (or anything beginning with `secrets`), e.g. like this:
+[source,yaml]
+----
+mysecret: pAssw0rd
+----
+
+The file can then be encrypted and used via the plugin, for example:
+[source,bash]
+----
+helm secrets enc secrets.yaml
+----
