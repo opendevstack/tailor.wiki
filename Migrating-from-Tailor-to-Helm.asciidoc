@@ -105,9 +105,10 @@ Now you are ready to create a file named `secrets.yaml` (or anything beginning w
 mysecret: s3cr3t
 ----
 
-The file can then be encrypted and used via the plugin, for example:
+The file can then be encryptedvia the plugin, provided the private key belonging to the keypair as identified by the fingerprint is in your keyring. Example:
 [source,bash]
 ----
+gpg --import private.key
 helm secrets enc secrets.yaml
 ----
 
