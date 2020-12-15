@@ -86,11 +86,11 @@ These are just some examples worth noting. The list is by no means complete.
 
 # Migrating secrets
 
-Tailor supports encrypting parameter files (`*.env`) out-of-the-box. Helm doesn't do that, but you can use the https://github.com/jkroepke/helm-secrets[helm-secrets plugin]. This plugins uses https://github.com/mozilla/sops[Mozilla SOPS] under the hood, which gives you more options to encrypt secrets than just using PGP. However, the easiest transition from Tailor is using the existing PGP key.
+Tailor supports encrypting parameter files (`*.env`) out-of-the-box. Helm doesn't do that, but you can use the https://github.com/jkroepke/helm-secrets[helm-secrets plugin]. This plugin uses https://github.com/mozilla/sops[Mozilla SOPS] under the hood, which gives you more options to encrypt secrets than just using PGP. However, the easiest transition from Tailor is using the existing PGP key.
 
-First, you need to ensure you have `gpg` installed (on macOS you can get it from https://gpgtools.org).
+Before you get started, ensure that you have `gpg` installed (on macOS you can get it from https://gpgtools.org).
 
-You should already have a private/public keypair from your Tailor setup. You'll need to get the fingerprint of this key, e.g. by running run `cat jenkins.key | gpg --import-options show-only --import`. The fingerprint is the 40 character sequence on the second line.
+Now, you should already have a private/public keypair from your Tailor setup. You'll need to get the fingerprint of this key, e.g. by running run `cat jenkins.key | gpg --import-options show-only --import`. The fingerprint is the 40 character sequence on the second line.
 
 With this fingerprint, create the following `.sops.yaml` file in your `chart` directory:
 [source,yaml]
