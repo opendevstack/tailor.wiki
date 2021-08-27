@@ -127,9 +127,9 @@ helm upgrade name . -f secrets://secrets.yaml
 
 # ODS Quickstarter Migration
 
-The following will show one possible path to migrate an existing ODS quickstarter from Tailor to Helm. ODS quickstarters are created using Tailor, but the manifest files are not placed under version control automatically. If Helm is to be used, the manifest files need to be under version control as there is no export functionality in Helm in contrast to Tailor. As a result, migrating quickstarters means either converting manifest files in the repository (if you created them manually) or creating manifest files in the repo for the first time. Which resources you need to specify depends on the quickstarter used and if you made any changes after provisioning. This guide will assume the easiest case, which is no changes compared to the default, which is defined in https://github.com/opendevstack/ods-quickstarters/blob/master/common/ocp-config/component/template.yml.
+The following will show one possible path to migrate an existing ODS quickstarter from Tailor to Helm. ODS quickstarters are created using Tailor, but the manifest files are not placed under version control automatically. If Helm is to be used, the manifest files need to be under version control as there is no export functionality in Helm in contrast to Tailor. As a result, migrating quickstarters means either converting manifest files in the repository (if you created them manually) or creating manifest files in the repo for the first time. Which resources you need to specify depends on the quickstarter used and if you made any changes after provisioning. This guide will assume the easiest case, which is no changes compared to the default, which is defined in https://github.com/opendevstack/ods-quickstarters/blob/master/common/ocp-config/component/template.yml. Further, it is assumed that you'll want to use the resulting chart with the `ods-pipeline` project.
 
-To get started, created a new Helm chart via `helm create chart`. In `chart/Chart.yaml`, you'll need to change the name to the name of your component. Assuming your project is named `foo` and the repository `foo-bar`, then the component is simply `bar`.
+To get started, create a new Helm chart via `helm create chart`. In `chart/Chart.yaml`, you'll need to change the name to the name of your component. Assuming your project is named `foo` and the repository `foo-bar`, then the component is simply `bar`.
 
 Inside the new `chart/templates` folder, place two files, `service.yaml` and `deployment.yaml`:
 
@@ -155,8 +155,8 @@ spec:
       containers:
         - name: {{ .Chart.Name }}
           securityContext: {}
-          image: "{{ .Values.image.registry }}/{{ .Values.image.namespace | default .Release.Namespace }}/{{ .Chart.Name }}:{{ .Values.gitCommitSha | default .Chart.AppVersion }}"
-          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          image: "{{ .Values.registry }}/{{ .Release.Namespace }}/{{ .Chart.Name }}:{{ .Values.gitCommitSha | default .Chart.AppVersion }}"
+          imagePullPolicy: {{ .Values.pullPolicy }}
           ports:
             - name: http
               containerPort: 8080
@@ -193,7 +193,11 @@ spec:
     {{- include "chart.selectorLabels" . | nindent 4 }}
 ----
 
-You'll notice that instead of a `DeploymentConfig`, this configures a `Deployment` resource. Kubernetes-native `Deployment` resources are now recommended by OpenShift, see https://docs.openshift.com/container-platform/4.8/applications/deployments/what-deployments-are.html for more information. Further, the new `Deployment` resource configures health checks (`livenessProbe` and `readinessProbe`) which might not be present in the existing `DeploymentConfig`. Remove them if you do not want to use them, however it is recommended to configure health checks. If you keep them, make sure they make sense for your application.
+You'll notice that:
+
+* instead of a `DeploymentConfig`, this configures a `Deployment` resource. Kubernetes-native `Deployment` resources are now recommended by OpenShift, see https://docs.openshift.com/container-platform/4.8/applications/deployments/what-deployments-are.html for more information.
+* the new `Deployment` resource configures health checks (`livenessProbe` and `readinessProbe`) which might not be present in the existing `DeploymentConfig`. Remove them if you do not want to use them, however it is recommended to configure health checks. If you keep them, make sure they make sense for your application.
+* the image tag is set to the value of `.Values.gitCommitSha` which is automatically provided by the `ods-deploy-helm` Tekton task.
 
 As there are no specific names in those templates, you need to provide them via the `chart/values.yaml` file. Obviously the values in that file depend on your component, however the following defaults might work for you as-is:
 
@@ -206,24 +210,19 @@ As there are no specific names in those templates, you need to provide them via 
 
 replicaCount: 1
 
-image:
-  registry: image-registry.openshift-image-registry.svc:5000
-  # Overrides the image namespace whose default is the release namespace.
-  namespace: ""
-  pullPolicy: Always
+registry: image-registry.openshift-image-registry.svc:5000
+pullPolicy: Always
 
 nameOverride: ""
 fullnameOverride: ""
 
-resources: {}
-  # We usually recommend not to specify default resources and to leave this as a conscious
-  # choice for the user. This also increases chances charts run on environments with little
-  # resources, such as Minikube. If you do want to specify resources, uncomment the following
-  # lines, adjust them as necessary, and remove the curly braces after 'resources:'.
-  # limits:
-  #   cpu: 100m
-  #   memory: 128Mi
-  # requests:
-  #   cpu: 100m
-  #   memory: 128Mi
+resources:
+  limits:
+    cpu: 100m
+    memory: 128Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
 ----
+
+With the above in place, the Helm chart should be able to replace the existing Tailor manifests. Of course you can customise the templates further, and/or add more. When you try to release the Helm chart the first time, remember that you might need to adopt any existing resources beforehand, as explained above.
