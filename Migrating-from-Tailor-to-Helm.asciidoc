@@ -204,14 +204,10 @@ As there are no specific names in those templates, you need to provide them via 
 .values.yaml
 [source,yaml]
 ----
-# Default values for chart.
-# This is a YAML-formatted file.
-# Declare variables to be passed into your templates.
-
 replicaCount: 1
 
 registry: image-registry.openshift-image-registry.svc:5000
-pullPolicy: Always
+pullPolicy: IfNotPresent
 
 nameOverride: ""
 fullnameOverride: ""
